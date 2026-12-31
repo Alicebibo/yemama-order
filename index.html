@@ -45,7 +45,9 @@
   .item h3{font-family:var(--round);font-size:26px;line-height:1.25}
   .item .desc{color:var(--soft);font-weight:700;margin-top:4px}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .tags span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--choc);border-radius:999px;padding:3px 12px 3px 5px;font-weight:900;font-size:15px}
+  .tags span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--choc);border-radius:999px;padding:3px 12px 3px 4px;font-weight:900;font-size:15px;box-shadow:0 3px 0 rgba(63,42,29,.22)}
+  .tags i{width:34px;height:34px;flex:none;border-radius:50%;background:#fbf0d2;border:2px solid var(--choc);display:flex;align-items:center;justify-content:center}
+  .tags i svg{width:27px;height:27px}
   .tags em{font-style:normal;background:var(--yellow);border-radius:999px;padding:0 9px;font-size:13px}
   .price{display:flex;align-items:baseline;gap:6px;margin-top:12px;font-weight:900}
   .price b{font-family:Poppins,sans-serif;font-weight:800;font-size:36px;line-height:1;color:var(--brown)}
@@ -198,6 +200,8 @@
 <script src="config.js"></script>
 <script>
 const C = YCONFIG, $ = id => document.getElementById(id), form = $('form'), F = form.elements;
+// 食材標籤圖示（跟 3D 水餃屋同一組）。config.js 的 tags 第三格填 key
+const ICONS = { cabbage: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M11 40c-3-9 1-17 8-20 1 7-2 14-8 20z" fill="#5d9a3c"/><path d="M53 40c3-9-1-17-8-20-1 7 2 14 8 20z" fill="#5d9a3c"/><path d="M12 38c0-12 9-22 20-22s20 10 20 22c0 9-9 16-20 16S12 47 12 38z" fill="#7fb85a"/><path d="M18 37c0-9 6-15 14-15s14 6 14 15c0 7-6 12-14 12s-14-5-14-12z" fill="#b5dc8c"/><path d="M24 35c0-5 4-9 8-9s8 4 8 9-4 8-8 8-8-3-8-8z" fill="#e3f2cc"/><path d="M32 24v25M32 33l-6-5M32 38l6-5M32 43l-7-4M32 46l7-4" stroke="#5d9a3c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>', pig: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M16 26l-4-12 12 6z" fill="#eaa999"/><path d="M48 26l4-12-12 6z" fill="#eaa999"/><circle cx="32" cy="36" r="19" fill="#f7d3c8"/><ellipse cx="32" cy="42" rx="9" ry="6.5" fill="#eaa999"/><ellipse cx="29" cy="42" rx="1.8" ry="2.6" fill="#a8655a"/><ellipse cx="35" cy="42" rx="1.8" ry="2.6" fill="#a8655a"/><circle cx="24.5" cy="31.5" r="2.4" fill="#3a2a20"/><circle cx="39.5" cy="31.5" r="2.4" fill="#3a2a20"/><circle cx="20" cy="39" r="2.6" fill="#f2b3a6" opacity=".8"/><circle cx="44" cy="39" r="2.6" fill="#f2b3a6" opacity=".8"/></svg>' };
 const money = n => '$' + Number(n || 0).toLocaleString('en-US');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const today = (add = 0) => new Date(Date.now() + 8 * 3600e3 + add * 864e5).toISOString().slice(0, 10);   // 台灣日期
@@ -212,7 +216,7 @@ const local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\]
 if (!C.LINE_ID && local) { $('demo').hidden = false; $('demo').textContent = '還沒填官方帳號 LINE ID（config.js）：目前按鈕會開 LINE 分享畫面，由客人自己選葉媽媽的聊天室'; }
 $('items').innerHTML = C.PRODUCTS.map(p => `<article class="item"><div class="ph" style="background-image:url('${p.img}')" role="img" aria-label="${esc(p.name)}"></div><div>
   <h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p>
-  <div class="tags">${(p.tags || []).map(([a, b]) => `<span>${esc(a)}<em>${esc(b)}</em></span>`).join('')}</div>
+  <div class="tags">${(p.tags || []).map(([a, b, ic]) => `<span>${ICONS[ic] ? `<i aria-hidden="true">${ICONS[ic]}</i>` : ''}${esc(a)}<em>${esc(b)}</em></span>`).join('')}</div>
   <div class="price">一顆 <b>${money(p.price)}</b></div>
   <div class="qrow"><div class="qty"><button type="button" data-id="${p.id}" data-d="-1" aria-label="少 ${C.STEP} 顆">−</button><input type="number" inputmode="numeric" id="q-${p.id}" data-id="${p.id}" min="0" max="${C.MAX_QTY}" step="${C.STEP}" value="0" aria-label="${esc(p.name)}顆數"><button type="button" data-id="${p.id}" data-d="1" aria-label="多 ${C.STEP} 顆">＋</button></div><span class="unit">顆</span></div>
   <div class="quick">${C.QUICK.map(n => `<button type="button" class="pill" data-id="${p.id}" data-n="${n}" aria-pressed="false">${n} 顆</button>`).join('')}</div>
