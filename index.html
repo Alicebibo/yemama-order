@@ -73,7 +73,12 @@
   .seg input:focus-visible+span{outline:3px solid var(--caramel);outline-offset:2px}
   .seg.three{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.seg.three span{font-size:16px;padding:9px 4px;border-radius:14px}
   .note{background:#fff;border:2px dashed var(--caramel);border-radius:16px;padding:10px 14px;margin-top:12px;font-size:15px;font-weight:700}
-  .fields{display:grid;gap:16px;margin-top:16px}
+  .fields{display:grid;gap:16px;margin-top:16px}.fields>*{min-width:0}
+  /* iOS Safari：日期欄位預設置中、有固定最小寬度，會撐出框外 → 拿掉原生外觀、靠左、自己畫日曆圖示 */
+  input.in[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;text-align:left;line-height:24px;padding-right:48px;position:relative;
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='3' fill='%23fbf3dc' stroke='%233f2a1d' stroke-width='1.8'/%3E%3Cpath d='M3.5 10h17' stroke='%233f2a1d' stroke-width='1.8'/%3E%3Cpath d='M8 3v4M16 3v4' stroke='%233f2a1d' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='15' r='1.6' fill='%23a86f3a'/%3E%3C/svg%3E") no-repeat right 13px center/22px}
+  input.in[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+  input.in[type=date]::-webkit-calendar-picker-indicator{opacity:0;width:24px;height:24px;margin:0 -36px 0 0;cursor:pointer}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .sum{background:var(--paper);border:3px solid var(--choc);border-radius:22px;padding:16px 20px;margin:28px 0 18px}
   .sum div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-weight:700}
@@ -240,6 +245,7 @@ function render() {
 }
 F.method.forEach(r => r.onchange = () => { render(); if (F.phone.getAttribute('aria-invalid') === 'true') check('phone'); });
 F.date.min = today(C.LEAD_DAYS); F.date.max = today(C.MAX_DAYS);
+F.date.addEventListener('click', () => { try { F.date.showPicker && F.date.showPicker(); } catch (e) {} });  // 點欄位任何地方都開日曆
 
 const rules = {
   date: v => !v ? '請選日期' : v < F.date.min ? `最快可以選 ${dateText(F.date.min)}` : v > F.date.max ? `最晚可以選 ${dateText(F.date.max)}` : '',
