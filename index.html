@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>葉媽媽手工水餃・線上訂購</title>
+<meta name="description" content="葉媽媽手工水餃線上訂購：每日手工現包，一顆 8 元自選數量，可面交／自取，也可冷凍宅配。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="葉媽媽手工水餃"><meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="葉媽媽手工水餃・線上訂購"><meta property="og:description" content="每日手工現包，一顆 8 元自選數量，面交／自取或冷凍宅配都可以。"><meta property="og:url" content="https://alicebibo.github.io/yemama-order/">
+<meta property="og:image" content="https://alicebibo.github.io/yemama-order/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="葉媽媽手工水餃線上訂購">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbf3dc">
+<link rel="icon" type="image/png" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@500;700;900&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .hero{position:relative;text-align:center;padding:26px 20px 70px;background:var(--yellow);overflow:hidden}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:var(--paper) radial-gradient(circle,var(--dot) 2.2px,transparent 2.6px) 0 0/26px 26px;
+    -webkit-mask:radial-gradient(28px 22px at 50% 0,transparent 98%,#000) 0 0/56px 100%;mask:radial-gradient(28px 22px at 50% 0,transparent 98%,#000) 0 0/56px 100%}
+  .hero .logo{width:168px;height:168px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px var(--choc),0 14px 0 6px rgba(63,42,29,.18)}
+  .hero h1{font-family:var(--round);font-size:40px;line-height:1.2;margin-top:18px;letter-spacing:2px;-webkit-text-stroke:.02em var(--choc)}
+  .hero p{font-weight:900;font-size:17px;letter-spacing:3px;color:var(--brown);margin-top:6px}
+  /* 水餃造型按鈕：上緣有褶子的半月形，按下會凹下去 */
+  .dbtn{position:absolute;right:22px;top:16px;display:block;width:226px;height:116px;text-decoration:none;color:var(--choc);-webkit-tap-highlight-color:transparent}
+  .dbtn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .dbtn .skin{fill:#fff6df;transition:fill .15s}.dbtn:hover .skin{fill:#ffe9a8}
+  .dbtn .face,.dbtn .lbl{transition:transform .1s}
+  .dbtn:active .face,.dbtn:active .lbl{transform:translateY(7px)}
+  .dbtn .lbl{position:absolute;left:0;right:0;top:50px;text-align:center;line-height:1.2;pointer-events:none}
+  .dbtn .lbl small{display:block;font-size:13px;font-weight:900;color:var(--caramel);letter-spacing:2px}
+  .dbtn .lbl b{display:inline-flex;align-items:center;gap:5px;font-family:var(--round);font-size:21px;letter-spacing:1px}
+  .dbtn .lbl i{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--choc);color:#fff6df;font-style:normal;font-size:11px;align-items:center;justify-content:center;padding-left:2px}
+  .dbtn:focus-visible{outline:none}.dbtn:focus-visible .skin{fill:#ffe9a8}.dbtn:focus-visible .outl{stroke:var(--caramel)}
+  .hero .bub{position:absolute;border-radius:50%;background:rgba(255,250,240,.5);z-index:0}
+  .hero .logo,.hero h1,.hero p{position:relative;z-index:1}.hero .go3d{z-index:2}
+  .wrap{max-width:760px;margin:-26px auto 0;padding:0 16px 60px;position:relative}
+  .card{background:var(--cream);border:3px solid var(--choc);border-radius:30px;padding:28px 30px 32px;box-shadow:0 10px 0 rgba(63,42,29,.12)}
+  h2{display:flex;align-items:center;gap:10px;font-family:var(--round);font-size:25px;margin:0 0 14px}
+  h2 i{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--yellow);border:3px solid var(--choc);font-style:normal;font-family:Poppins,sans-serif;font-weight:800;font-size:17px}
+  .sec+.sec{margin-top:30px;padding-top:26px;border-top:3px dashed var(--line)}
+  .item{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+  .item+.item{margin-top:22px;padding-top:22px;border-top:2px solid var(--line)}
+  .item .ph{width:100%;aspect-ratio:1/1;border-radius:22px;background-size:auto 160%;background-position:46% 37%;border:3px solid var(--choc)}
+  .item h3{font-family:var(--round);font-size:26px;line-height:1.25}
+  .item .desc{color:var(--soft);font-weight:700;margin-top:4px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .tags span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--choc);border-radius:999px;padding:3px 12px 3px 5px;font-weight:900;font-size:15px}
+  .tags em{font-style:normal;background:var(--yellow);border-radius:999px;padding:0 9px;font-size:13px}
+  .price{display:flex;align-items:baseline;gap:6px;margin-top:12px;font-weight:900}
+  .price b{font-family:Poppins,sans-serif;font-weight:800;font-size:36px;line-height:1;color:var(--brown)}
+  .qrow{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .qty{display:flex;align-items:center;background:#fff;border:3px solid var(--choc);border-radius:999px;overflow:hidden}
+  .qty button{width:52px;height:50px;font-size:26px;font-weight:900;line-height:1;color:var(--choc)}
+  .qty button:hover:not(:disabled){background:var(--yellow2)}.qty button:disabled{color:#cdb99a;cursor:default}
+  .qty input{width:78px;height:50px;border:0;border-left:2px solid var(--line);border-right:2px solid var(--line);text-align:center;font-family:Poppins,sans-serif;font-weight:800;font-size:22px;color:var(--choc);-moz-appearance:textfield;background:#fff}
+  .qty input::-webkit-inner-spin-button,.qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  .qty input:focus{outline:0;background:#fffbe9}
+  .unit{font-weight:900}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .quick button{padding:6px 14px;font-size:14px}
+  .quick button[aria-pressed=true]{background:var(--yellow)}
+  .sub{margin-top:12px;font-weight:900;color:var(--soft)}.sub b{color:var(--brown);font-size:19px}
+  .rule{font-size:14px;color:var(--soft);margin-top:6px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0}
+  .seg label{position:relative;cursor:pointer}
+  .seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+  .seg span{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:#fff;border:3px solid var(--line);border-radius:20px;padding:14px 8px 12px;font-weight:900;font-size:18px;transition:.15s}
+  .seg span svg{width:54px;height:54px}
+  .seg small{display:block;font-weight:700;font-size:13px;color:var(--soft);line-height:1.4}
+  .seg input:checked+span{background:var(--yellow);border-color:var(--choc);box-shadow:0 4px 0 var(--choc)}
+  .seg input:checked+span small{color:var(--choc)}
+  .seg input:focus-visible+span{outline:3px solid var(--caramel);outline-offset:2px}
+  .seg.three{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.seg.three span{font-size:16px;padding:9px 4px;border-radius:14px}
+  .note{background:#fff;border:2px dashed var(--caramel);border-radius:16px;padding:10px 14px;margin-top:12px;font-size:15px;font-weight:700}
+  .fields{display:grid;gap:16px;margin-top:16px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sum{background:var(--paper);border:3px solid var(--choc);border-radius:22px;padding:16px 20px;margin:28px 0 18px}
+  .sum div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-weight:700}
+  .sum .t{border-top:3px dashed var(--line);margin-top:8px;padding-top:10px;align-items:center;font-weight:900}
+  .sum .t b,.big{font-family:Poppins,sans-serif;font-weight:800;font-size:32px;color:var(--brown);line-height:1.2}
+  .sum .ship{color:var(--caramel)}
+  .sum div>span:last-child{white-space:nowrap}.sum div>span:first-child{min-width:0}
+  .fine{font-size:13px;color:var(--soft);margin-top:12px;text-align:center}
+  .done{text-align:center}
+  .done .logo{width:110px;height:110px;border-radius:50%;box-shadow:0 0 0 4px var(--choc);background:#fff}
+  .done h2{justify-content:center;margin-top:14px;font-size:28px}
+  .done .lead2{font-weight:700;margin:2px auto 16px;max-width:520px}.done .lead2 b{background:var(--yellow2);padding:0 4px;border-radius:6px}
+  .bubble{text-align:left;background:#fff;border:3px solid var(--choc);border-radius:6px 22px 22px 22px;padding:12px 18px 16px;margin:0 0 20px}
+  .bubble .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:900;color:var(--soft);margin-bottom:6px}.bubble .who img{width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 2px var(--choc)}
+  .bubble p{white-space:pre-wrap;font-weight:700;line-height:1.7;overflow-wrap:anywhere}
+  .done .sum{text-align:left}.done .oid{font-family:Poppins,sans-serif;font-size:30px;font-weight:800;color:var(--brown);letter-spacing:1px;margin:0 0 6px}
+  .done .acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .main-btn.line{background:#067a38;border-color:#045227;box-shadow:0 6px 0 #045227}.main-btn.line:hover{background:#05652f}
+  .hp{position:absolute;left:-9999px}
+  .bar{display:none}
+  footer{text-align:center;color:var(--soft);font-size:13px;font-weight:700;margin-top:26px}
+  footer a{color:var(--brown)}
+  @media (max-width:700px){
+    .hero{padding:18px 16px 62px}.hero .logo{width:132px;height:132px}.hero h1{font-size:31px;margin-top:14px}.hero p{font-size:15px;letter-spacing:2px}
+    .dbtn{position:relative;right:auto;top:auto;margin:10px auto 0;width:206px;height:106px}.dbtn .lbl{top:45px}.dbtn .lbl b{font-size:19px}
+    .card{padding:22px 18px 26px;border-radius:24px}
+    .item{grid-template-columns:1fr;gap:14px}.item .ph{aspect-ratio:4/3;background-size:120% auto;background-position:46% 36%}
+    h2{font-size:22px}.two{grid-template-columns:1fr}
+    .sum{padding:14px 16px}.sum div{font-size:15px}.sum .t b{font-size:28px}
+    .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+    .bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:space-between;background:#fff;border:3px solid var(--choc);border-radius:999px;padding:6px 6px 6px 20px;box-shadow:0 8px 0 rgba(63,42,29,.18);font-weight:900;transition:.25s}
+    .bar.off{transform:translateY(160%);visibility:hidden}
+    .bar b{font-family:Poppins,sans-serif;font-weight:800;font-size:22px;color:var(--brown);margin-left:6px}
+    .bar .main-btn{width:auto;font-size:16px;padding:9px 20px;box-shadow:none;letter-spacing:1px}
+    #up{bottom:calc(16px + env(safe-area-inset-bottom))}.bar:not(.off)~#up{bottom:calc(86px + env(safe-area-inset-bottom))}
+  }
+  @media (max-width:380px){.seg span{font-size:16px}.seg span svg{width:44px;height:44px}.qty button{width:46px}.qty input{width:66px}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden></div>
+<header class="hero">
+  <i class="bub" style="width:180px;height:180px;left:-50px;top:-40px"></i><i class="bub" style="width:120px;height:120px;right:8%;bottom:30px"></i><i class="bub" style="width:60px;height:60px;left:16%;bottom:50px"></i>
+  <img class="logo" src="assets/logo.png" alt="葉媽媽手工水餃">
+  <h1>葉媽媽手工水餃</h1>
+  <p>線上訂購・每日手工現包</p>
+  <a class="dbtn" href="https://alicebibo.github.io/yemama-3d/" target="_blank" rel="noopener" aria-label="逛 3D 水餃屋（另開新頁）">
+    <svg viewBox="0 0 260 134" aria-hidden="true">
+      <g fill="#3f2a1d" transform="translate(0 8)"><path d="M58 40Q64 12 82 24Q92 4 108 16Q118 -2 130 12Q142 -2 152 16Q168 4 178 24Q196 12 202 40Z"/><path d="M12 98C12 54 64 30 130 30S248 54 248 98C248 120 200 128 130 128S12 120 12 98Z"/></g>
+      <g class="face">
+        <path class="skin outl" d="M58 40Q64 12 82 24Q92 4 108 16Q118 -2 130 12Q142 -2 152 16Q168 4 178 24Q196 12 202 40" stroke="#3f2a1d" stroke-width="5" stroke-linejoin="round"/>
+        <path class="skin outl" d="M12 98C12 54 64 30 130 30S248 54 248 98C248 120 200 128 130 128S12 120 12 98Z" stroke="#3f2a1d" stroke-width="5"/>
+        <path d="M82 28q3 7 1 13M108 22q2 8 0 14M130 18v16M152 22q-2 8 0 14M178 28q-3 7-1 13" fill="none" stroke="#d9b27a" stroke-width="3.500" stroke-linecap="round"/>
+        <ellipse cx="44" cy="104" rx="11" ry="6" fill="#f6b9a0" opacity=".7"/><ellipse cx="216" cy="104" rx="11" ry="6" fill="#f6b9a0" opacity=".7"/>
+      </g>
+    </svg>
+    <span class="lbl"><small>點我進店</small><b>逛 3D 水餃屋<i>▶</i></b></span>
+  </a>
+</header>
+
+<div class="wrap">
+  <main class="card" id="panel">
+    <form id="form" novalidate>
+      <section class="sec">
+        <h2><i>1</i>選水餃、選數量</h2>
+        <div id="items"></div>
+        <p class="err" id="e-items" role="alert"></p>
+      </section>
+
+      <section class="sec">
+        <h2><i>2</i>怎麼拿到水餃</h2>
+        <fieldset class="seg" aria-label="取貨方式">
+          <label><input type="radio" name="method" value="面交／自取" checked><span>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 24v-6a12 12 0 0 1 24 0v6" fill="none" stroke="#3f2a1d" stroke-width="4" stroke-linecap="round"/><path d="M10 24h44l-4 30a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#fffaf0" stroke="#3f2a1d" stroke-width="4" stroke-linejoin="round"/><path d="M22 40c0-6 5-9 10-9s10 3 10 9c-3 2-6 3-10 3s-7-1-10-3z" fill="#fbe7b0" stroke="#3f2a1d" stroke-width="3" stroke-linejoin="round"/><path d="M27 34l1.500 3M32 32v3M37 34l-1.500 3" stroke="#3f2a1d" stroke-width="2" stroke-linecap="round"/></svg>
+            面交／自取<small>時間地點用 LINE 約</small></span></label>
+          <label><input type="radio" name="method" value="冷凍宅配"><span>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 20h32v26H6z" fill="#fffaf0" stroke="#3f2a1d" stroke-width="4" stroke-linejoin="round"/><path d="M38 28h11l8 9v9H38z" fill="#f6cd4f" stroke="#3f2a1d" stroke-width="4" stroke-linejoin="round"/><circle cx="17" cy="48" r="6" fill="#fff" stroke="#3f2a1d" stroke-width="4"/><circle cx="47" cy="48" r="6" fill="#fff" stroke="#3f2a1d" stroke-width="4"/><path d="M22 26v14M16 29l12 8M16 37l12-8" stroke="#6aa5c8" stroke-width="3" stroke-linecap="round"/></svg>
+            冷凍宅配<small>運費另計</small></span></label>
+        </fieldset>
+        <div class="note" id="mNote"></div>
+        <div class="fields">
+          <label class="f"><span id="dateLabel">希望取貨日期</span><input class="in" type="date" name="date" aria-describedby="e-date"><span class="err" id="e-date"></span></label>
+          <div id="slotBox"><b class="f" style="font-size:15px">方便的時段<small style="font-weight:500;color:var(--soft);margin-left:4px">實際時間會再用 LINE 跟你約</small></b>
+            <div class="seg three" role="radiogroup" aria-label="方便的時段">
+              <label><input type="radio" name="slot" value="上午" checked><span>上午</span></label>
+              <label><input type="radio" name="slot" value="下午"><span>下午</span></label>
+              <label><input type="radio" name="slot" value="晚上"><span>晚上</span></label>
+            </div></div>
+          <label class="f" id="addrBox" hidden>宅配地址<input class="in" name="address" autocomplete="street-address" maxlength="120" placeholder="縣市、區、路名、門牌、樓層" aria-describedby="e-address"><span class="err" id="e-address"></span></label>
+        </div>
+      </section>
+
+      <section class="sec" id="contact">
+        <h2><i>3</i>訂購人資料</h2>
+        <div class="fields">
+          <div class="two">
+            <label class="f">姓名<input class="in" name="name" autocomplete="name" maxlength="30" aria-describedby="e-name"><span class="err" id="e-name"></span></label>
+            <label class="f">手機<small id="phoneTip">選填</small><input class="in" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="0912345678" aria-describedby="e-phone"><span class="err" id="e-phone"></span></label>
+          </div>
+          <label class="f">備註<small>選填，例如想要的取貨地點</small><textarea class="in" name="note" rows="2" maxlength="300"></textarea></label>
+          <label class="hp" aria-hidden="true">網站<input name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+      </section>
+
+      <div class="sum" id="sum" aria-live="polite"></div>
+      <button class="main-btn" id="send">下一步：用 LINE 傳訂單</button>
+            <p class="fine">按下後會整理成一則 LINE 訊息，傳給葉媽媽就完成下單；葉媽媽回覆確認後才算訂好。網站不會保存你填的資料。</p>
+    </form>
+    <section class="done" id="done" tabindex="-1" hidden></section>
+  </main>
+  <footer>葉媽媽手工水餃・手工現包・冷凍宅配・歡迎自取</footer>
+</div>
+<div class="bar off" id="bar"><span><span id="barN"></span><b id="barT"></b></span><button class="main-btn" id="barGo">填寫資料</button></div>
+<button id="up" aria-label="回到頂端">↑</button>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script>
+const C = YCONFIG, $ = id => document.getElementById(id), form = $('form'), F = form.elements;
+const money = n => '$' + Number(n || 0).toLocaleString('en-US');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = (add = 0) => new Date(Date.now() + 8 * 3600e3 + add * 864e5).toISOString().slice(0, 10);   // 台灣日期
+const dateText = s => { const d = new Date(s + 'T00:00:00Z'); return isNaN(d) ? s : `${d.getUTCMonth() + 1}/${d.getUTCDate()}（${'日一二三四五六'[d.getUTCDay()]}）`; };
+const cart = {}; C.PRODUCTS.forEach(p => cart[p.id] = 0);
+const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
+const total = () => C.PRODUCTS.reduce((s, p) => s + p.price * cart[p.id], 0);
+const ship = () => F.method.value === '冷凍宅配';
+const toast = t => { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('on'), 2200); };
+const local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+
+if (!C.LINE_ID && local) { $('demo').hidden = false; $('demo').textContent = '還沒填官方帳號 LINE ID（config.js）：目前按鈕會開 LINE 分享畫面，由客人自己選葉媽媽的聊天室'; }
+$('items').innerHTML = C.PRODUCTS.map(p => `<article class="item"><div class="ph" style="background-image:url('${p.img}')" role="img" aria-label="${esc(p.name)}"></div><div>
+  <h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p>
+  <div class="tags">${(p.tags || []).map(([a, b]) => `<span>${esc(a)}<em>${esc(b)}</em></span>`).join('')}</div>
+  <div class="price">一顆 <b>${money(p.price)}</b></div>
+  <div class="qrow"><div class="qty"><button type="button" data-id="${p.id}" data-d="-1" aria-label="少 ${C.STEP} 顆">−</button><input type="number" inputmode="numeric" id="q-${p.id}" data-id="${p.id}" min="0" max="${C.MAX_QTY}" step="${C.STEP}" value="0" aria-label="${esc(p.name)}顆數"><button type="button" data-id="${p.id}" data-d="1" aria-label="多 ${C.STEP} 顆">＋</button></div><span class="unit">顆</span></div>
+  <div class="quick">${C.QUICK.map(n => `<button type="button" class="pill" data-id="${p.id}" data-n="${n}" aria-pressed="false">${n} 顆</button>`).join('')}</div>
+  <p class="sub" id="s-${p.id}"></p></div></article>`).join('') + `<p class="rule">數量以 ${C.STEP} 顆為單位，一張訂單最少 ${C.MIN_QTY} 顆。</p>`;
+
+function setQty(id, n) {
+  n = Math.round((+n || 0) / C.STEP) * C.STEP;
+  cart[id] = Math.max(0, Math.min(C.MAX_QTY, n)); $('e-items').textContent = ''; render();
+}
+$('items').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.n) { setQty(b.dataset.id, +b.dataset.n); toast(`已選 ${b.dataset.n} 顆`); } else setQty(b.dataset.id, cart[b.dataset.id] + C.STEP * +b.dataset.d); };
+$('items').addEventListener('change', e => { if (e.target.matches('input[type=number]')) setQty(e.target.dataset.id, e.target.value); });
+
+function render() {
+  const n = count(), t = total();
+  C.PRODUCTS.forEach(p => { const q = cart[p.id];
+    if (document.activeElement !== $('q-' + p.id)) $('q-' + p.id).value = q;
+    document.querySelector(`[data-id="${p.id}"][data-d="-1"]`).disabled = !q;
+    document.querySelectorAll(`.quick [data-id="${p.id}"]`).forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === q));
+    $('s-' + p.id).innerHTML = q ? `${q} 顆 × ${money(p.price)} ＝ <b>${money(q * p.price)}</b>` : '按 ＋ 或選下面的數量'; });
+  $('mNote').textContent = ship() ? `冷凍宅配運費另計，葉媽媽會在 LINE 告訴你運費。最快 ${dateText(today(C.LEAD_DAYS))} 到貨。`
+    : `取貨時間和地點，葉媽媽會在 LINE 跟你約。最快 ${dateText(today(C.LEAD_DAYS))} 可以取貨。`;
+  $('slotBox').hidden = ship(); $('addrBox').hidden = !ship(); $('dateLabel').textContent = ship() ? '希望到貨日期' : '希望取貨日期';
+  $('phoneTip').textContent = ship() ? '宅配必填，給物流聯絡用' : '選填';
+  $('sum').innerHTML = (n ? C.PRODUCTS.filter(p => cart[p.id]).map(p => `<div><span>${esc(p.name)} × ${cart[p.id]} 顆</span><span>${money(p.price * cart[p.id])}</span></div>`).join('') : '<div>還沒選水餃，先選數量吧</div>')
+    + (ship() ? `<div class="ship"><span>冷凍宅配運費</span><span>另計，LINE 告知</span></div>` : `<div><span>面交／自取</span><span>免運費</span></div>`)
+    + `<div class="t"><span>共 ${n} 顆${ship() ? '（不含運費）' : ''}</span><b>${money(t)}</b></div>`;
+  $('barN').textContent = `共 ${n} 顆`; $('barT').textContent = money(t);
+  bar();
+}
+F.method.forEach(r => r.onchange = () => { render(); if (F.phone.getAttribute('aria-invalid') === 'true') check('phone'); });
+F.date.min = today(C.LEAD_DAYS); F.date.max = today(C.MAX_DAYS);
+
+const rules = {
+  date: v => !v ? '請選日期' : v < F.date.min ? `最快可以選 ${dateText(F.date.min)}` : v > F.date.max ? `最晚可以選 ${dateText(F.date.max)}` : '',
+  address: v => ship() && !v ? '請填寫宅配地址' : '',
+  name: v => v ? '' : '請填寫姓名',
+  phone: v => { v = v.replace(/[\s-]/g, ''); return (!v && !ship()) || /^0\d{8,9}$/.test(v) ? '' : ship() && !v ? '宅配要填手機，給物流聯絡用' : '請填寫正確的手機，例如 0912345678'; },
+};
+function check(k) { const m = rules[k](F[k].value.trim()); $('e-' + k).textContent = m; F[k].setAttribute('aria-invalid', !!m); return !m; }
+Object.keys(rules).forEach(k => { F[k].addEventListener('change', () => check(k)); F[k].addEventListener('input', () => F[k].getAttribute('aria-invalid') === 'true' && check(k)); });
+
+// 沒有後端：整理成一則訊息，客人按一下就在 LINE 傳給葉媽媽
+form.onsubmit = e => {
+  e.preventDefault(); if (F.website.value) return;
+  const bad = Object.keys(rules).filter(k => !check(k));
+  if (count() < C.MIN_QTY) { $('e-items').textContent = count() ? `一張訂單最少 ${C.MIN_QTY} 顆` : '還沒選數量，按 ＋ 或點「30 顆」這類按鈕'; $('items').scrollIntoView({ block: 'center' }); return; }
+  if (bad.length) { F[bad[0]].focus(); return; }
+  const isShip = ship(), list = C.PRODUCTS.filter(p => cart[p.id]), n = count(), t = total();
+  const when = dateText(F.date.value) + (isShip ? '' : ' ' + F.slot.value), phone = F.phone.value.replace(/[\s-]/g, ''), note = F.note.value.trim();
+  const msg = ['葉媽媽你好，我要訂水餃 🥟', '',
+    ...list.map(p => `${p.name} × ${cart[p.id]} 顆`), `共 ${n} 顆，${money(t)}${isShip ? '（運費另計）' : ''}`, '',
+    `取貨方式：${F.method.value}`, `${isShip ? '希望到貨' : '希望取貨'}：${when}`, `姓名：${F.name.value.trim()}`,
+    ...(phone ? [`手機：${phone}`] : []), ...(isShip ? [`地址：${F.address.value.trim()}`] : []), ...(note ? [`備註：${note}`] : []),
+    '', isShip ? '麻煩告訴我運費和出貨日，謝謝！' : '麻煩跟我約取貨時間和地點，謝謝！'].join('\n');
+  // 有官方帳號：直接開葉媽媽的聊天室；還沒有：開 LINE 的分享畫面，客人自己選葉媽媽的聊天室
+  const url = C.LINE_ID ? `https://line.me/R/oaMessage/${encodeURIComponent(C.LINE_ID)}/?${encodeURIComponent(msg)}` : `https://line.me/R/msg/text/?${encodeURIComponent(msg)}`;
+  $('done').innerHTML = `<img class="logo" src="assets/logo.png" alt=""><h2>最後一步：用 LINE 傳給葉媽媽</h2>
+    <p class="lead2">訂單內容已經幫你打好了。按下面的按鈕會打開 LINE，<b>按「傳送」才算送出</b>，葉媽媽回覆確認後就訂好了。</p>
+    <div class="bubble"><span class="who"><img src="assets/icon.png" alt="">傳給葉媽媽的訊息</span><p id="msg"></p></div>
+    <a class="main-btn line" id="go" target="_blank" rel="noopener" href="${url}">打開 LINE 傳送訂單</a>
+    <p class="fine">${C.LINE_ID ? `電腦上打不開 LINE 時，可以按「複製訂單」，再貼給 LINE ${esc(C.LINE_ID)}` : '打開 LINE 後，選葉媽媽的聊天室再按傳送。電腦上打不開時，可以按「複製訂單」貼給葉媽媽。'}</p>
+    <div class="acts"><button class="pill" type="button" id="cp">複製訂單</button><button class="pill" type="button" id="back">回去修改</button></div>`;
+  $('msg').textContent = msg;
+  $('cp').onclick = async () => { try { await navigator.clipboard.writeText(msg); toast('已複製訂單，貼到 LINE 就可以了'); } catch { toast('複製沒有成功，請長按訊息自己選取複製'); } };
+  $('back').onclick = () => { form.hidden = false; $('done').hidden = true; bar(); $('contact').scrollIntoView(); };
+  form.hidden = true; $('done').hidden = false; bar(); $('panel').scrollIntoView(); $('done').focus({ preventScroll: true });
+};
+
+let sumSeen = false;
+function bar() { $('bar').classList.toggle('off', form.hidden || !count() || sumSeen); }
+new IntersectionObserver(x => { sumSeen = x[0].isIntersecting || x[0].boundingClientRect.top < 0; bar(); }, { rootMargin: '0px 0px -35% 0px' }).observe($('contact'));
+$('barGo').onclick = () => $('contact').previousElementSibling.scrollIntoView();
+$('up').onclick = () => scrollTo(0, 0); addEventListener('scroll', () => $('up').classList.toggle('on', scrollY > 500), { passive: true });
+render();
+</script>
+</body>
+</html>
